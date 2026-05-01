@@ -1,310 +1,344 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Echoes of the Leaf</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Echoes of the Leaf</title>
 
-  <style>
-    * { box-sizing: border-box; }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 30%),
-        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.14), transparent 32%),
-        #020617;
-      color: #e5e7eb;
-      font-family: Inter, Arial, sans-serif;
-      overflow-x: hidden;
-    }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.14), transparent 32%),
+                #020617;
+            color: #e5e7eb;
+            font-family: Inter, Arial, sans-serif;
+            overflow-x: hidden;
+        }
 
-    .glow {
-      position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: rgba(56, 189, 248, 0.08);
-      filter: blur(80px);
-      top: 10%;
-      right: 8%;
-      pointer-events: none;
-    }
+        .glow {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.08);
+            filter: blur(80px);
+            top: 10%;
+            right: 8%;
+            pointer-events: none;
+        }
 
-    nav {
-      width: min(1120px, calc(100% - 40px));
-      margin: 24px auto;
-      padding: 16px 20px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.8);
-      backdrop-filter: blur(16px);
-      position: relative;
-      z-index: 2;
-    }
+        nav {
+            width: min(1120px, calc(100% - 40px));
+            margin: 24px auto;
+            padding: 16px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            position: relative;
+            z-index: 2;
+        }
 
-    .brand {
-      color: #f8fafc;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
+        .brand {
+            color: #f8fafc;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
 
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 14px;
-    }
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
 
-    nav a:hover { color: #38bdf8; }
+        nav a:hover {
+            color: #38bdf8;
+        }
 
-    .hero {
-      width: min(1120px, calc(100% - 40px));
-      margin: 70px auto 40px;
-      padding: 70px;
-      border-radius: 32px;
-      background:
-        radial-gradient(circle at top right, rgba(56, 189, 248, 0.22), transparent 35%),
-        linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(2, 6, 23, 0.96));
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
-      position: relative;
-      z-index: 2;
-    }
+        .hero {
+            width: min(1120px, calc(100% - 40px));
+            margin: 70px auto 40px;
+            padding: 70px;
+            border-radius: 32px;
+            background:
+                radial-gradient(circle at top right, rgba(56, 189, 248, 0.22), transparent 35%),
+                linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(2, 6, 23, 0.96));
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+            position: relative;
+            z-index: 2;
+        }
 
-    .tag {
-      color: #38bdf8;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 13px;
-      font-weight: 800;
-    }
+        .tag {
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            font-weight: 800;
+        }
 
-    h1 {
-      max-width: 780px;
-      color: #f8fafc;
-      font-size: 70px;
-      line-height: 0.95;
-      letter-spacing: -2px;
-      margin: 16px 0;
-    }
+        h1 {
+            max-width: 780px;
+            color: #f8fafc;
+            font-size: 70px;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            margin: 16px 0;
+        }
 
-    .hero p {
-      max-width: 680px;
-      color: #94a3b8;
-      font-size: 18px;
-      line-height: 1.8;
-    }
+        .hero p {
+            max-width: 680px;
+            color: #94a3b8;
+            font-size: 18px;
+            line-height: 1.8;
+        }
 
-    .actions {
-      margin-top: 32px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+        .actions {
+            margin-top: 32px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
 
-    .btn {
-      padding: 14px 18px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 14px;
-    }
+        .btn {
+            padding: 14px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+        }
 
-    .btn.primary {
-      background: linear-gradient(135deg, #38bdf8, #22c55e);
-      color: #020617;
-    }
+        .btn.primary {
+            background: linear-gradient(135deg, #38bdf8, #22c55e);
+            color: #020617;
+        }
 
-    .btn.secondary {
-      color: #e5e7eb;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
+        .btn.secondary {
+            color: #e5e7eb;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
 
-    .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: 60px auto;
-      position: relative;
-      z-index: 2;
-    }
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 60px auto;
+            position: relative;
+            z-index: 2;
+        }
 
-    .section-title { margin-bottom: 24px; }
+        .section-title {
+            margin-bottom: 24px;
+        }
 
-    .section-title h2 {
-      color: #f8fafc;
-      font-size: 36px;
-      margin: 8px 0;
-    }
+        .section-title h2 {
+            color: #f8fafc;
+            font-size: 36px;
+            margin: 8px 0;
+        }
 
-    .section-title p { color: #94a3b8; }
+        .section-title p {
+            color: #94a3b8;
+        }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
 
-    .card {
-      padding: 28px;
-      border-radius: 24px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
-      transition: 0.2s;
-    }
+        .card {
+            padding: 28px;
+            border-radius: 24px;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+            transition: 0.2s;
+        }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.35);
+        }
 
-    .number {
-      color: #22c55e;
-      font-weight: 900;
-      font-size: 14px;
-      margin-bottom: 40px;
-    }
+        .number {
+            color: #22c55e;
+            font-weight: 900;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
 
-    .card h3 {
-      color: #f8fafc;
-      font-size: 23px;
-      margin: 0 0 12px;
-    }
+        .card h3 {
+            color: #f8fafc;
+            font-size: 23px;
+            margin: 0 0 12px;
+        }
 
-    .card p {
-      color: #94a3b8;
-      line-height: 1.7;
-    }
+        .card p {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
 
-    .status-panel {
-      margin-top: 28px;
-      padding: 24px;
-      border-radius: 24px;
-      background: rgba(2, 6, 23, 0.72);
-      border: 1px solid rgba(34, 197, 94, 0.18);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
+        .status-panel {
+            margin-top: 28px;
+            padding: 24px;
+            border-radius: 24px;
+            background: rgba(2, 6, 23, 0.72);
+            border: 1px solid rgba(34, 197, 94, 0.18);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
 
-    .status-item {
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(15, 23, 42, 0.9);
-    }
+        .status-item {
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.9);
+        }
 
-    .status-item strong {
-      display: block;
-      color: #22c55e;
-      font-size: 22px;
-      margin-bottom: 6px;
-    }
+        .status-item strong {
+            display: block;
+            color: #22c55e;
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
 
-    .status-item span {
-      color: #94a3b8;
-      font-size: 13px;
-    }
+        .status-item span {
+            color: #94a3b8;
+            font-size: 13px;
+        }
 
-    footer {
-      width: min(1120px, calc(100% - 40px));
-      margin: 80px auto 30px;
-      color: #64748b;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-      padding-top: 24px;
-    }
+        footer {
+            width: min(1120px, calc(100% - 40px));
+            margin: 80px auto 30px;
+            color: #64748b;
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+            padding-top: 24px;
+        }
 
-    @media (max-width: 850px) {
-      .hero { padding: 38px; }
-      h1 { font-size: 44px; }
-      .grid, .status-panel { grid-template-columns: 1fr; }
-      nav { flex-direction: column; gap: 12px; }
-    }
-  </style>
+        @media (max-width: 850px) {
+            .hero {
+                padding: 38px;
+            }
+
+            h1 {
+                font-size: 44px;
+            }
+
+            .grid,
+            .status-panel {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-  <div class="glow"></div>
+    <div class="glow"></div>
 
-  <nav>
-    <div class="brand">Echoes of the Leaf</div>
-    <div>
-      <a href="#">Archive</a>
-      <a href="#">Records</a>
-      <a href="#">About</a>
-    </div>
-  </nav>
+    <nav>
+        <div class="brand">Echoes of the Leaf</div>
+        <div>
+            <a href="#">Archive</a>
+            <a href="#">Records</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
 
-  <section class="hero">
-    <div class="tag">Hidden Village Archive</div>
-    <h1>The past never vanishes. It only becomes harder to find.</h1>
-    <p>
-      A polished archive of old shinobi stories, rebuilt pages, and records that have changed
-      many times over the years.
-    </p>
+    <section class="hero">
+        <div class="tag">Hidden Village Archive</div>
+        <h1>The past never vanishes. It only becomes harder to find.</h1>
+        <p>
+            A polished archive of old shinobi stories, rebuilt pages, and records that have changed
+            many times over the years.
+        </p>
 
-    <div class="actions">
-      <a class="btn primary" href="#timeline">Explore Timeline</a>
-      <a class="btn secondary" href="#status">Current Version</a>
-    </div>
-  </section>
+        <div class="actions">
+            <a class="btn primary" href="#timeline">Explore Timeline</a>
+            <a class="btn secondary" href="#status">Current Version</a>
+        </div>
+    </section>
 
-  <main class="container" id="timeline">
-    <div class="section-title">
-      <div class="tag">Archive Timeline</div>
-      <h2>Records that survived the rebuild</h2>
-      <p>Fragments from different versions of the same old archive.</p>
-    </div>
+    <main class="container" id="timeline">
+        <div class="section-title">
+            <div class="tag">Archive Timeline</div>
+            <h2>Records that survived the rebuild</h2>
+            <p>Fragments from different versions of the same old archive.</p>
+        </div>
 
-    <div class="grid">
-      <article class="card">
-        <div class="number">01</div>
-        <h3>The First Scroll</h3>
-        <p>The first page was simple, quiet, and easy to overlook.</p>
-      </article>
+        <div class="grid">
+            <article class="card">
+                <div class="number">01</div>
+                <h3>The First Scroll</h3>
+                <p>The first page was simple, quiet, and easy to overlook.</p>
+            </article>
 
-      <article class="card">
-        <div class="number">02</div>
-        <h3>The Rewritten Page</h3>
-        <p>The archive was redesigned, but old traces remained somewhere.</p>
-      </article>
+            <article class="card">
+                <div class="number">02</div>
+                <h3>The Rewritten Page</h3>
+                <p>The archive was redesigned, but old traces remained somewhere.</p>
+            </article>
 
-      <article class="card">
-        <div class="number">03</div>
-        <h3>The Clean Version</h3>
-        <p>The visible page is clean now. At least, that is what it claims.</p>
-      </article>
-    </div>
+            <article class="card">
+                <div class="number">03</div>
+                <h3>The Clean Version</h3>
+                <p>The visible page is clean now. At least, that is what it claims.</p>
+            </article>
+        </div>
 
-    <div class="status-panel" id="status">
-      <div class="status-item">
-        <strong>10</strong>
-        <span>archive revisions</span>
-      </div>
+        <div class="status-panel" id="status">
+            <div class="status-item">
+                <strong>10</strong>
+                <span>archive revisions</span>
+            </div>
 
-      <div class="status-item">
-        <strong>03</strong>
-        <span>major rebuilds</span>
-      </div>
+            <div class="status-item">
+                <strong>03</strong>
+                <span>major rebuilds</span>
+            </div>
 
-      <div class="status-item">
-        <strong>01</strong>
-        <span>forgotten clue</span>
-      </div>
+            <div class="status-item">
+                <strong>01</strong>
+                <span>forgotten clue</span>
+            </div>
 
-      <div class="status-item">
-        <strong>∞</strong>
-        <span>memories preserved</span>
-      </div>
-    </div>
-  </main>
+            <div class="status-item">
+                <strong>∞</strong>
+                <span>memories preserved</span>
+            </div>
+        </div>
+    </main>
 
-  <footer>
-    © 2026 Echoes of the Leaf · Rebuilt from old records
-  </footer>
+    <section class="container">
+        <div class="card">
+            <div class="number">Hint</div>
+            <h3>Pages can be rewritten, but records keep their own memory.</h3>
+            <p>
+                The archive you see today is only the latest version. Older versions may tell a different story.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Echoes of the Leaf · Rebuilt from old records
+    </footer>
 
 </body>
+
 </html>
