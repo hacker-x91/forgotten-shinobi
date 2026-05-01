@@ -17,6 +17,19 @@
         #020617;
       color: #e5e7eb;
       font-family: Inter, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.08);
+      filter: blur(80px);
+      top: 10%;
+      right: 8%;
+      pointer-events: none;
     }
 
     nav {
@@ -30,6 +43,8 @@
       align-items: center;
       background: rgba(15, 23, 42, 0.8);
       backdrop-filter: blur(16px);
+      position: relative;
+      z-index: 2;
     }
 
     .brand {
@@ -57,6 +72,8 @@
         linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(2, 6, 23, 0.96));
       border: 1px solid rgba(148, 163, 184, 0.16);
       box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 2;
     }
 
     .tag {
@@ -83,14 +100,39 @@
       line-height: 1.8;
     }
 
+    .actions {
+      margin-top: 32px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #020617;
+    }
+
+    .btn.secondary {
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
     .container {
       width: min(1120px, calc(100% - 40px));
       margin: 60px auto;
+      position: relative;
+      z-index: 2;
     }
 
-    .section-title {
-      margin-bottom: 24px;
-    }
+    .section-title { margin-bottom: 24px; }
 
     .section-title h2 {
       color: #f8fafc;
@@ -98,9 +140,7 @@
       margin: 8px 0;
     }
 
-    .section-title p {
-      color: #94a3b8;
-    }
+    .section-title p { color: #94a3b8; }
 
     .grid {
       display: grid;
@@ -114,6 +154,12 @@
       background: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(148, 163, 184, 0.16);
       box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.35);
     }
 
     .number {
@@ -133,9 +179,26 @@
       color: #94a3b8;
       line-height: 1.7;
     }
+
+    footer {
+      width: min(1120px, calc(100% - 40px));
+      margin: 80px auto 30px;
+      color: #64748b;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 850px) {
+      .hero { padding: 38px; }
+      h1 { font-size: 44px; }
+      .grid { grid-template-columns: 1fr; }
+      nav { flex-direction: column; gap: 12px; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="glow"></div>
 
   <nav>
     <div class="brand">Echoes of the Leaf</div>
@@ -153,9 +216,14 @@
       A polished archive of old shinobi stories, rebuilt pages, and records that have changed
       many times over the years.
     </p>
+
+    <div class="actions">
+      <a class="btn primary" href="#timeline">Explore Timeline</a>
+      <a class="btn secondary" href="#">Current Version</a>
+    </div>
   </section>
 
-  <main class="container">
+  <main class="container" id="timeline">
     <div class="section-title">
       <div class="tag">Archive Timeline</div>
       <h2>Records that survived the rebuild</h2>
@@ -182,6 +250,10 @@
       </article>
     </div>
   </main>
+
+  <footer>
+    © 2026 Echoes of the Leaf · Rebuilt from old records
+  </footer>
 
 </body>
 </html>
