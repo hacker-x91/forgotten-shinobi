@@ -180,6 +180,35 @@
       line-height: 1.7;
     }
 
+    .status-panel {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .status-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .status-item strong {
+      display: block;
+      color: #22c55e;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .status-item span {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
     footer {
       width: min(1120px, calc(100% - 40px));
       margin: 80px auto 30px;
@@ -191,7 +220,7 @@
     @media (max-width: 850px) {
       .hero { padding: 38px; }
       h1 { font-size: 44px; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .status-panel { grid-template-columns: 1fr; }
       nav { flex-direction: column; gap: 12px; }
     }
   </style>
@@ -219,7 +248,7 @@
 
     <div class="actions">
       <a class="btn primary" href="#timeline">Explore Timeline</a>
-      <a class="btn secondary" href="#">Current Version</a>
+      <a class="btn secondary" href="#status">Current Version</a>
     </div>
   </section>
 
@@ -248,6 +277,28 @@
         <h3>The Clean Version</h3>
         <p>The visible page is clean now. At least, that is what it claims.</p>
       </article>
+    </div>
+
+    <div class="status-panel" id="status">
+      <div class="status-item">
+        <strong>10</strong>
+        <span>archive revisions</span>
+      </div>
+
+      <div class="status-item">
+        <strong>03</strong>
+        <span>major rebuilds</span>
+      </div>
+
+      <div class="status-item">
+        <strong>01</strong>
+        <span>forgotten clue</span>
+      </div>
+
+      <div class="status-item">
+        <strong>∞</strong>
+        <span>memories preserved</span>
+      </div>
     </div>
   </main>
 
