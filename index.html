@@ -6,14 +6,15 @@
   <title>Echoes of the Leaf</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: #020617;
+      background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.14), transparent 32%),
+        #020617;
       color: #e5e7eb;
       font-family: Inter, Arial, sans-serif;
     }
@@ -28,6 +29,7 @@
       justify-content: space-between;
       align-items: center;
       background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
     }
 
     .brand {
@@ -43,18 +45,16 @@
       font-size: 14px;
     }
 
-    nav a:hover {
-      color: #38bdf8;
-    }
+    nav a:hover { color: #38bdf8; }
 
     .hero {
       width: min(1120px, calc(100% - 40px));
-      margin: 80px auto;
+      margin: 70px auto 40px;
       padding: 70px;
       border-radius: 32px;
       background:
-        radial-gradient(circle at top right, rgba(56, 189, 248, 0.2), transparent 35%),
-        linear-gradient(135deg, #111827, #020617);
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.22), transparent 35%),
+        linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(2, 6, 23, 0.96));
       border: 1px solid rgba(148, 163, 184, 0.16);
       box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
     }
@@ -76,11 +76,62 @@
       margin: 16px 0;
     }
 
-    p {
+    .hero p {
       max-width: 680px;
       color: #94a3b8;
       font-size: 18px;
       line-height: 1.8;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 60px auto;
+    }
+
+    .section-title {
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      color: #f8fafc;
+      font-size: 36px;
+      margin: 8px 0;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .number {
+      color: #22c55e;
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    .card h3 {
+      color: #f8fafc;
+      font-size: 23px;
+      margin: 0 0 12px;
+    }
+
+    .card p {
+      color: #94a3b8;
+      line-height: 1.7;
     }
   </style>
 </head>
@@ -103,6 +154,34 @@
       many times over the years.
     </p>
   </section>
+
+  <main class="container">
+    <div class="section-title">
+      <div class="tag">Archive Timeline</div>
+      <h2>Records that survived the rebuild</h2>
+      <p>Fragments from different versions of the same old archive.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="number">01</div>
+        <h3>The First Scroll</h3>
+        <p>The first page was simple, quiet, and easy to overlook.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">02</div>
+        <h3>The Rewritten Page</h3>
+        <p>The archive was redesigned, but old traces remained somewhere.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">03</div>
+        <h3>The Clean Version</h3>
+        <p>The visible page is clean now. At least, that is what it claims.</p>
+      </article>
+    </div>
+  </main>
 
 </body>
 </html>
